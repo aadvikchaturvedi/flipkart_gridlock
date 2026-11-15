@@ -49,7 +49,10 @@ def safe_decode(gh):
     except Exception:
         return pd.Series([np.nan, np.nan])
 
-df_test['timestamp']   = pd.to_datetime(df_test['timestamp'])
+# Same deterministic day + H:M datetime as training (bare "H:M" parsing
+# would tie the calendar features to the date the script runs).
+from train import build_datetime  # noqa: E402
+df_test['timestamp']   = build_datetime(df_test)
 df_test['hour']        = df_test['timestamp'].dt.hour
 df_test['day_of_week'] = df_test['timestamp'].dt.dayofweek
 df_test['month']       = df_test['timestamp'].dt.month
@@ -88,8 +91,7 @@ print("Nulls:", X_test_final.isnull().sum().sum())
 
 # ── Predict ───────────────────────────────────────────────────────────────────
 preds_log  = model.predict(X_test_final)
-preds_orig = np.expm1(preds_log)
-
+preds_orig = np.clip(np.expm1(preds_log), 0, None)  # demand can't be negative
 print(f"Pred range: {preds_orig.min():.4f} – {preds_orig.max():.4f}")
 
 # ── Submission ────────────────────────────────────────────────────────────────

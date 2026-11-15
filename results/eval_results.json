@@ -1,0 +1,383 @@
+{
+  "config": {
+    "seed": 42,
+    "test_fraction": 0.2,
+    "n_cv_folds": 5,
+    "model": "XGBRegressor, hyper-parameters from train.make_xgb()",
+    "metric_scales": "R2 on log1p(demand); MAE and RMSE on original demand scale",
+    "n_rows": 77299,
+    "n_time_slots": 105,
+    "n_features_baseline": 13,
+    "n_features_engineered": 32,
+    "feature_groups": {
+      "time": [
+        "hour",
+        "day_of_week",
+        "month",
+        "is_weekend",
+        "is_peak",
+        "hour_sin",
+        "hour_cos",
+        "dow_sin",
+        "dow_cos",
+        "month_sin",
+        "month_cos"
+      ],
+      "location": [
+        "lat",
+        "lon"
+      ],
+      "interactions": [
+        "temp_x_peak",
+        "lanes_x_highway",
+        "temp_x_weather_rainy",
+        "temp_x_weather_snowy",
+        "temp_x_weather_foggy"
+      ],
+      "target_encoding": [
+        "geohash_mean_demand"
+      ]
+    }
+  },
+  "random_split": {
+    "n_train": 61839,
+    "n_test": 15460,
+    "baseline": {
+      "R2": 0.73930722964261,
+      "MAE": 0.04865530671711184,
+      "RMSE": 0.07197472686655297,
+      "n_features": 13
+    },
+    "engineered": {
+      "R2": 0.9434533964148424,
+      "MAE": 0.02119940722348381,
+      "RMSE": 0.03179945557134363,
+      "n_features": 32
+    },
+    "naive_geohash_mean": {
+      "R2": 0.6962682813413703,
+      "MAE": 0.04355147412402441,
+      "RMSE": 0.07873415807966049
+    }
+  },
+  "time_holdout": {
+    "n_train": 61837,
+    "n_test": 15462,
+    "train_until": "2023-02-18 20:30:00",
+    "test_from": "2023-02-18 20:45:00",
+    "n_test_geohashes_unseen_in_train": 12,
+    "baseline": {
+      "R2": 0.7132198340235509,
+      "MAE": 0.04751426951263891,
+      "RMSE": 0.06790834437354726,
+      "n_features": 13
+    },
+    "engineered": {
+      "R2": 0.7423792410833876,
+      "MAE": 0.03862632449641458,
+      "RMSE": 0.0660499628708545,
+      "n_features": 32
+    },
+    "engineered_plus_Index": {
+      "R2": 0.6788919510523024,
+      "MAE": 0.04424046433270672,
+      "RMSE": 0.07212030074002976,
+      "n_features": 33
+    },
+    "naive_geohash_mean": {
+      "R2": 0.415633519876057,
+      "MAE": 0.055552647414804056,
+      "RMSE": 0.1004908181435577
+    }
+  },
+  "time_cv_expanding": {
+    "folds": [
+      {
+        "fold": 1,
+        "n_train": 15222,
+        "n_test": 16210,
+        "train_until": "2023-02-18 04:15:00",
+        "test_from": "2023-02-18 04:30:00",
+        "baseline": {
+          "R2": 0.721296583227744,
+          "MAE": 0.05089929285540148,
+          "RMSE": 0.07985968225098107,
+          "n_features": 13
+        },
+        "engineered": {
+          "R2": 0.8992594954723695,
+          "MAE": 0.028022326162054547,
+          "RMSE": 0.047699836847669146,
+          "n_features": 32
+        }
+      },
+      {
+        "fold": 2,
+        "n_train": 31432,
+        "n_test": 15956,
+        "train_until": "2023-02-18 08:45:00",
+        "test_from": "2023-02-18 09:00:00",
+        "baseline": {
+          "R2": 0.7494694159963451,
+          "MAE": 0.05466976145215515,
+          "RMSE": 0.08621281229092508,
+          "n_features": 13
+        },
+        "engineered": {
+          "R2": 0.9178459840554088,
+          "MAE": 0.028934737461704323,
+          "RMSE": 0.04817485134253611,
+          "n_features": 32
+        }
+      },
+      {
+        "fold": 3,
+        "n_train": 47388,
+        "n_test": 10581,
+        "train_until": "2023-02-18 13:15:00",
+        "test_from": "2023-02-18 13:30:00",
+        "baseline": {
+          "R2": 0.7540041336704933,
+          "MAE": 0.04952397035987504,
+          "RMSE": 0.07491320035564121,
+          "n_features": 13
+        },
+        "engineered": {
+          "R2": 0.777531569461895,
+          "MAE": 0.043182786322862536,
+          "RMSE": 0.06913767417003505,
+          "n_features": 32
+        }
+      },
+      {
+        "fold": 4,
+        "n_train": 57969,
+        "n_test": 5986,
+        "train_until": "2023-02-18 17:30:00",
+        "test_from": "2023-02-18 17:45:00",
+        "baseline": {
+          "R2": 0.5624302459164505,
+          "MAE": 0.04198459312874766,
+          "RMSE": 0.05505114874705961,
+          "n_features": 13
+        },
+        "engineered": {
+          "R2": 0.6987678420979478,
+          "MAE": 0.028912019445242052,
+          "RMSE": 0.04548768980303625,
+          "n_features": 32
+        }
+      },
+      {
+        "fold": 5,
+        "n_train": 63955,
+        "n_test": 13344,
+        "train_until": "2023-02-18 21:45:00",
+        "test_from": "2023-02-18 22:00:00",
+        "baseline": {
+          "R2": 0.7202971921082376,
+          "MAE": 0.048631477976517117,
+          "RMSE": 0.07001623112432988,
+          "n_features": 13
+        },
+        "engineered": {
+          "R2": 0.7743005953336424,
+          "MAE": 0.037443311109365884,
+          "RMSE": 0.0658787342934174,
+          "n_features": 32
+        }
+      }
+    ],
+    "baseline": {
+      "R2": {
+        "mean": 0.701499514183854,
+        "std": 0.07091316459141457
+      },
+      "MAE": {
+        "mean": 0.04914181915453929,
+        "std": 0.0041298724411532725
+      },
+      "RMSE": {
+        "mean": 0.07321061495378736,
+        "std": 0.010546433800392193
+      }
+    },
+    "engineered": {
+      "R2": {
+        "mean": 0.8135410972842527,
+        "std": 0.08274848202313553
+      },
+      "MAE": {
+        "mean": 0.033299036100245864,
+        "std": 0.0060166472278795815
+      },
+      "RMSE": {
+        "mean": 0.05527575729133879,
+        "std": 0.010081662183158193
+      }
+    }
+  },
+  "ablation": {
+    "random_split": {
+      "baseline": {
+        "R2": 0.73930722964261,
+        "MAE": 0.04865530671711184,
+        "RMSE": 0.07197472686655297,
+        "n_features": 13
+      },
+      "all_engineered": {
+        "R2": 0.9434533964148424,
+        "MAE": 0.02119940722348381,
+        "RMSE": 0.03179945557134363,
+        "n_features": 32
+      },
+      "baseline_plus_time": {
+        "R2": 0.7409301936341873,
+        "MAE": 0.04801139328465014,
+        "RMSE": 0.07213022880598094,
+        "n_features": 24
+      },
+      "all_minus_time": {
+        "R2": 0.8804983024881247,
+        "MAE": 0.030416487175321045,
+        "RMSE": 0.04795600307884869,
+        "n_features": 21
+      },
+      "baseline_plus_location": {
+        "R2": 0.8565470741064373,
+        "MAE": 0.03477540178028633,
+        "RMSE": 0.05179203955071794,
+        "n_features": 15
+      },
+      "all_minus_location": {
+        "R2": 0.9159638191530481,
+        "MAE": 0.025073426722418697,
+        "RMSE": 0.04058916687644062,
+        "n_features": 30
+      },
+      "baseline_plus_interactions": {
+        "R2": 0.7364072306372967,
+        "MAE": 0.04878228686096045,
+        "RMSE": 0.07254940221449048,
+        "n_features": 18
+      },
+      "all_minus_interactions": {
+        "R2": 0.9445499122504518,
+        "MAE": 0.020952149593121038,
+        "RMSE": 0.03141002238702706,
+        "n_features": 27
+      },
+      "baseline_plus_target_encoding": {
+        "R2": 0.8690659185358957,
+        "MAE": 0.03175909050851551,
+        "RMSE": 0.05064033570297575,
+        "n_features": 14
+      },
+      "all_minus_target_encoding": {
+        "R2": 0.8902394195411335,
+        "MAE": 0.030489991123857724,
+        "RMSE": 0.04422059211362671,
+        "n_features": 31
+      },
+      "baseline_plus_location_and_target_encoding": {
+        "R2": 0.8773527873850199,
+        "MAE": 0.03064820454348127,
+        "RMSE": 0.048495469602007374,
+        "n_features": 16
+      },
+      "all_minus_location_and_target_encoding": {
+        "R2": 0.7412018194476686,
+        "MAE": 0.04798874827871232,
+        "RMSE": 0.07207625217818656,
+        "n_features": 29
+      },
+      "all_plus_Index": {
+        "R2": 0.9452398236063316,
+        "MAE": 0.020849339423328197,
+        "RMSE": 0.031132179652259517,
+        "n_features": 33
+      }
+    },
+    "time_holdout": {
+      "baseline": {
+        "R2": 0.7132198340235509,
+        "MAE": 0.04751426951263891,
+        "RMSE": 0.06790834437354726,
+        "n_features": 13
+      },
+      "all_engineered": {
+        "R2": 0.7423792410833876,
+        "MAE": 0.03862632449641458,
+        "RMSE": 0.0660499628708545,
+        "n_features": 32
+      },
+      "baseline_plus_time": {
+        "R2": 0.6910455237125299,
+        "MAE": 0.045827296396536425,
+        "RMSE": 0.07041235865148573,
+        "n_features": 24
+      },
+      "all_minus_time": {
+        "R2": 0.7827056590758131,
+        "MAE": 0.03731182540619361,
+        "RMSE": 0.06093031845862215,
+        "n_features": 21
+      },
+      "baseline_plus_location": {
+        "R2": 0.7847849282695176,
+        "MAE": 0.03853291272603819,
+        "RMSE": 0.060752193992370966,
+        "n_features": 15
+      },
+      "all_minus_location": {
+        "R2": 0.7410404518905406,
+        "MAE": 0.03907438823360344,
+        "RMSE": 0.06581121406674029,
+        "n_features": 30
+      },
+      "baseline_plus_interactions": {
+        "R2": 0.7114171985447855,
+        "MAE": 0.04768810979117888,
+        "RMSE": 0.06828069069443342,
+        "n_features": 18
+      },
+      "all_minus_interactions": {
+        "R2": 0.7399324353149638,
+        "MAE": 0.03872010029633378,
+        "RMSE": 0.06628194719155871,
+        "n_features": 27
+      },
+      "baseline_plus_target_encoding": {
+        "R2": 0.7863735253402837,
+        "MAE": 0.037120163454777116,
+        "RMSE": 0.06015092184748773,
+        "n_features": 14
+      },
+      "all_minus_target_encoding": {
+        "R2": 0.7156491640604967,
+        "MAE": 0.041629516401257304,
+        "RMSE": 0.06907083406996188,
+        "n_features": 31
+      },
+      "baseline_plus_location_and_target_encoding": {
+        "R2": 0.7823363691837393,
+        "MAE": 0.0373046471386541,
+        "RMSE": 0.0613690422617394,
+        "n_features": 16
+      },
+      "all_minus_location_and_target_encoding": {
+        "R2": 0.6908222436759572,
+        "MAE": 0.04591530210090618,
+        "RMSE": 0.0706232060188083,
+        "n_features": 29
+      },
+      "all_plus_Index": {
+        "R2": 0.6788919510523024,
+        "MAE": 0.04424046433270672,
+        "RMSE": 0.07212030074002976,
+        "n_features": 33
+      }
+    }
+  },
+  "runtime_seconds": 74.4
+}
